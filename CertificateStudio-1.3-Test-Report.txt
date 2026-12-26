@@ -1,0 +1,124 @@
+CERTIFICATE STUDIO 1.3   /   Professional printing
+Release verification
+
+The self-contained Windows x64 application compiled on Linux with zero
+warnings and zero errors. The extended test run completed with 79 explicit
+PASS lines, including the 1.2 regression suite. The tests used synthetic
+recipients. No production certificates or private customer profiles were used.
+
+Press engine tests
+- Exercised 1,000 deterministic layouts with variable stock and trim sizes,
+  both sort orders, partial sheets, marks and rotation. Checked bounds, pitch
+  and exactly one placement of every input row.
+- Mapped seven different image files from an Excel sheet. Checked the image
+  bytes after reopening. Checked that template export removes variable photos.
+- Created two-sheet proofs for RGB vector, CMYK, X-1a and X-4 modes. Each
+  sheet measures 350 x 250 mm. Certificates are 150 x 100 mm with 3 mm bleed.
+  Poppler extracted the text. PyMuPDF checked image colour spaces, embedded
+  font, marks, text, sheet boxes and embedded output profiles. Ghostscript
+  interpreted all pages with stop-on-error. All 28 rendered QR codes decoded
+  to the corresponding serial numbers via ZBar. The initial X-4 scan failed.
+  Drawing the complete QR matrix as a single fill fixed the seam issue.
+- Checked X-1a profile and transparency restrictions and X-4 XMP version,
+  alpha mask and ICC output intent. The test profile was Artifex CMYK SWOP.
+  The test program uses synthetic emblems and Liberation Sans glyph positions
+  instead of the Windows font and bitmap adapters. Proofs verify the common
+  press engine. They are examples, not contract colour proofs.
+- The separate 1,000-page assembly test used distinct fixture JPEGs. All
+  extracted images matched in order. A temporary self-signed certificate
+  produced a valid signature. The last invalid signature line is expected
+  after a test change to the signed file.
+
+Limits
+These are structural and rendering checks, not formal PDF/X certification.
+Windows execution, the bundled Windows Little CMS binary, WPF font shaping
+and 300/600 dpi raster output, drivers, physical marks, Acrobat preflight,
+press RIP behaviour and actual paper colour require Windows or press tests.
+Use README.md in the source bundle for those acceptance checks.
+
+Test output
+PASS hidden Excel row excluded, source rows preserved
+PASS explicit inclusion and stationery round trip
+PASS reject {{FullName}
+PASS reject {{}}
+PASS reject {{ }}
+PASS reject {{bad}}
+PASS reject {{FullName}}}
+PASS reject {{{{Name}}
+PASS reject A}
+PASS reject {
+PASS escaped braces
+PASS Achievement full and preprinted bounds
+PASS Participation full and preprinted bounds
+PASS Appreciation full and preprinted bounds
+PASS Course Completion full and preprinted bounds
+PASS Academic Excellence full and preprinted bounds
+PASS Sports Merit full and preprinted bounds
+PASS Training full and preprinted bounds
+PASS Volunteer Service full and preprinted bounds
+PASS Recognition full and preprinted bounds
+PASS Graduation full and preprinted bounds
+PASS Leadership full and preprinted bounds
+PASS Attendance full and preprinted bounds
+PASS rotated and empty stationery checks
+PASS equal gaps
+PASS top alignment
+PASS single item page centring
+PASS invalid staged save preserves working file
+PASS rolling backup on repeated overwrite
+PASS redacted reusable template
+PASS cancel import
+PASS recover previously unreadable 1.1 project
+PASS ten 3000x2400 BMP layers reopen
+PASS expanded limit failure leaves original intact
+PASS default output and flat import exclude hidden rows
+PASS blocked range 1-2
+PASS blocked range 2
+PASS blocked range 0
+PASS blocked range 1,2
+PASS blocked range 3
+PASS blocked range 4-1
+PASS blocked range -1
+PASS blocked range bad
+PASS explicit selection order and duplicates
+PASS empty batch blocked
+PASS cancel preserves prior project
+PASS no staging files
+PASS rotated alignment 0
+PASS rotated alignment 1
+PASS rotated alignment 2
+PASS rotated alignment 3
+PASS rotated alignment 4
+PASS rotated alignment 5
+PASS vertical equal gaps with unequal heights
+PASS QR encoding
+PASS 4-up press grid and partial last sheet
+PASS cut and stack order
+PASS rotation improves yield at 100 percent
+PASS sheet utilisation
+PASS marks contained
+PASS marks contained
+PASS marks contained
+PASS no silent scaling
+PASS 1,000 random impositions, each row once, no overlap or off-sheet bleed
+PASS Excel filename mapping, seven embedded pictures survive reopening
+PASS demo project artwork
+PASS recipient photos excluded from template copy
+PASS photo path traversal blocked
+PASS missing picture rejected
+PASS bleed extension on three sides
+PASS inset border stays inside trim
+PASS RGB output profile rejected
+PASS invalid ICC rejected
+PASS ICC sample patch transform
+PASS legacy X-1a blocks alpha instead of losing transparency
+Exact page image matches in order 1000 unique 1000
+PASS Vector render, embedded font, page boxes, image spaces, extraction and seven QR reads
+PASS Cmyk render, embedded font, page boxes, image spaces, extraction and seven QR reads
+PASS X1a render, embedded font, page boxes, image spaces, extraction and seven QR reads
+PASS X4 render, embedded font, page boxes, image spaces, extraction and seven QR reads
+QR serial True CS-00001
+QR url True https://example.org/verify/CS-00001
+QR local True ꯃꯤꯡ কলম
+  - Signature Validation: Signature is Valid.
+  - Signature Validation: Signature is Invalid.

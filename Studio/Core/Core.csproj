@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+<ItemGroup>
+<PackageReference Include="ClosedXML" Version="0.105.0"/>
+<PackageReference Include="QRCoder" Version="1.7.0"/>
+<PackageReference Include="PDFsharp" Version="6.2.4"/>
+<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16"/>
+</ItemGroup></Project>

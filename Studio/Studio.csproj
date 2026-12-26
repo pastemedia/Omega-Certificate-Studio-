@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<OutputType>WinExe</OutputType><Version>1.3.0</Version><AssemblyName>CertificateStudio</AssemblyName>
+<TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF>
+<EnableWindowsTargeting>true</EnableWindowsTargeting><RuntimeIdentifier>win-x64</RuntimeIdentifier>
+<RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion><SelfContained>true</SelfContained><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+</PropertyGroup>
+<ItemGroup><Compile Remove="Core/**/*.cs"/><ProjectReference Include="Core/Core.csproj"/></ItemGroup>
+<ItemGroup><None Update="Native/liblcms2-2.dll" Link="liblcms2-2.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/></ItemGroup></Project>

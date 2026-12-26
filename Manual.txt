@@ -1,0 +1,222 @@
+CERTIFICATE STUDIO 1.3    |    Windows x64
+Quick start and printing guide
+
+1   Install and open
+Close Certificate Studio first. Run CertificateStudio-1.3-Setup.exe under the Windows account that will use the app.
+The installation includes the .NET runtime. No account or Internet connection
+is needed. The installer is unsigned. Check its origin before running it and
+follow your organisation's software policy.
+
+Open Certificate Studio from Start. The Start menu folder also contains
+Examples and this guide. Copy examples you want to keep to Documents before
+editing them. This upgrade keeps existing examples. Use Windows
+Settings > Apps to uninstall. Examples and calibration preferences remain.
+
+Appearance
+Use Dark mode or Light mode in the top toolbar to change the workspace.
+The button names the mode you can switch to. Light mode is the initial
+default. Your choice is saved for your Windows account in
+%LOCALAPPDATA%\CertificateStudio\appearance.txt. The certificate page,
+its artwork and printed colours stay the same. Windows controls the
+appearance of system file and printer dialogs.
+
+2   Create your first certificate
+Pick a thumbnail in Projects (Ctrl+G). New creates a blank A4 landscape
+document. Select the academy name in the preview, edit the text in the right
+panel. Changes appear live. Replace the sample recipient data before issue.
+Select a paper preset or type width and height in mm (25 to 600). Swap
+orientation exchanges dimensions. Size and serial changes apply automatically. Changing paper size preserves absolute layer
+positions. Reposition layers when changing from the A4 layout.
+
+Save as creates a .certstudio file. This file includes all imported rows,
+including unused columns, and embedded artwork such as signature images.
+It is a ZIP archive with unencrypted JSON. Keep it private. Windows signing keys
+are never saved in it. Install the same fonts on every computer using the
+design. Use Save as again to make a separate copy.
+
+Project safety and recovery
+Version 1.3 opens 1.1 and 1.2 projects. Use 1.3 for newly saved files because
+images now live in separate entries within the project archive. Keep original
+copies when upgrading. The expanded limit is 512 MiB. Images and project data
+are checked in a temporary file before replacement. The last revision stays
+beside your project as .certstudio.bak. Use Open to load a backup as a copy.
+
+While the editor is active, changed work is copied about every 25 seconds to
+%LOCALAPPDATA%\CertificateStudio\Recovery. After an interruption, use Projects
+to recover the draft and save it under a new name. A normal save or deliberate
+discard clears the active draft. Remove old crash copies from the recovery
+folder after saving. Clearing recent items removes only the list of paths.
+Protect backups, drafts and project files as confidential records.
+
+Use Save template copy to remove the entire recipient table and choose
+whether to retain embedded pictures. Review manually entered names, QR
+values and signature pictures before sharing a template.
+
+3   Design
+Select an object and drag it. Drag the lower right handle to resize. Use the
+right panel for exact dimensions and rotation in degrees. Press Esc to revert pending invalid input. Type a colour such as #193C60. Fit shrinks
+text to the box. Increase box size for long names. For multiple lines use
+Enter in the text field. Check the result in Preview. The zoom percentage
+button returns to fit-to-window. The rulers show millimetres.
+
+The first layer in the list is in front. Select locked items from the list.
+Lock on canvas prevents dragging. Raise and Lower move a layer by one step.
+Ctrl-click or Shift-click in Layers to select several unlocked items.
+Choose an alignment or equal spacing, then Arrange selection. One item aligns
+to the page, multiple items align within their shared bounds. Equal spacing
+needs at least three items with enough room between the outermost edges.
+Image and Signature place a picture, including transparent PNG files.
+Backdrop places a page-sized locked image. Use a blank page for a scanned
+certificate. Images keep their aspect ratio. A signature picture is decorative.
+It provides no proof of authenticity.
+
+4   Personalise and issue
+Import shows a searchable recipient review. Hidden Excel rows start unchecked.
+Select visible matches skips hidden rows. Checking one manually requires
+confirmation. Search changes the view only. Click Import list to accept or
+Cancel to keep the previous list. Revisit Review recipients to change who
+receives a certificate. All imported rows, including unchecked ones, remain
+in the project. Serial numbers follow the original import order. Legacy 1.1
+projects lack hidden-row information. Reimport the original workbook before
+issuing from an older project. Source numbers identify the spreadsheet row.
+
+Try Import Excel or CSV with Examples/Recipients.xlsx. The first worksheet
+or a comma-separated UTF-8 file must have a header row. Use unique names.
+Store IDs with leading zeros as text. Built-in designs expect these headers
+FullName, Course, Date. For other headers, edit placeholders to match them
+exactly, including case. Example text for a header called Student Name
+    Awarded to {{Student Name}}
+Use the field dropdown and Insert merge field to add a separate text layer.
+{{Serial}} is reserved. It uses the prefix and first number plus the original
+row position, padded to at least five digits. Sorting a new import can change
+the numbers. Keep the final project for reference.
+
+Click QR code to add the serial as a QR. Edit its content to use other fields
+or your own URL, e.g. https://example.org/verify/{{Serial}}. Provide your
+own verification service. Avoid sensitive data. Test-scan a printed proof.
+
+Step through recipients at the bottom or use Preview (F5). Review spelling,
+position and text size. Missing values and text overflow block output. Select
+Export. Leave the range empty for all checked recipients, or type a subset
+such as 1,3-8. Unchecked recipients cannot be issued by typing a range.
+Use Ctrl+F5 to check all selected records. Output checks the requested rows
+again before printing, rendering or signing. It reports missing or malformed
+fields, very small fitted text, page edges and empty printable layouts.
+Use \{ and \} for literal braces. Resize or move layers that go beyond the
+sheet. Allow intentional clipping only for artwork intended to bleed.
+Inspect names, serials and output mode on the proof before confirming.
+Separate files use the original row number in a fresh folder. The Export
+dialog offers 300 and 600 dpi, limited to 100 megapixels. Its PDF pages
+contain JPEG artwork. For selectable text choose Press instead. Use PNG for
+lossless artwork. Very large combined PDFs need substantial memory. Use
+separate files or smaller batches when necessary. Cancelling discards staged
+output. Wait for the saved message before closing the program.
+
+5   Digital signing
+Install an authorised signing certificate with a private key in the current
+Windows user's Personal store. Select PDF, enable digital signing and choose
+the certificate. Check identity and expiry before signing. A combined PDF
+receives one signature covering the entire document. Separate PDFs are signed
+individually. A token may request a PIN more than once. There is no online
+timestamp service. Use Acrobat Reader's Signatures panel to validate the
+signature, certificate chain and trust. Offline revocation checks may be
+unavailable. A valid signature does not establish that the issuer is trusted.
+
+6   Print and align
+For preprinted forms, place a scan using Backdrop. Mark every layer already
+on the paper as Printed on stationery. Leave printable variables unmarked.
+The project remembers this mode. Enable Preprinted paper to hide stationery in preview, export and printing.
+Confirm exactly what remains before loading expensive paper.
+
+Choose Print and select your printer. Check the driver paper size and
+orientation. Use 100 percent or actual size and turn off fit and scaling.
+Use a plain sheet and select Print one calibration sheet with offsets set
+to zero. Cross centres should be 20 mm from each edge. If the left cross
+is 22 mm from the left and 19 mm from the top, set horizontal to -2 and
+vertical to +1. Reprint to check alignment. If opposite margins have unequal
+scale, correct the driver settings first. Offsets are remembered per printer
+for this Windows user. Allow for physical non-printable margins.
+
+Shortcuts
+Ctrl+N  New      Ctrl+O  Open       Ctrl+S  Save      Ctrl+P  Print
+Ctrl+D  Copy layer     Ctrl+Z / Ctrl+Y  Undo / Redo     Delete  Remove layer
+With canvas focus, arrow keys move 1 mm. Ctrl+arrow moves 0.1 mm.
+
+
+Additional shortcuts
+Ctrl+G   Projects and recovery       Ctrl+Shift+S   Save as
+Ctrl+I   Import list                 Ctrl+R         Review recipients
+Ctrl+E   Export                      Ctrl+F5        Check before output
+Ctrl+L   Layers                      F6             Cycle canvas, layers, position
+
+Cancel stops background work at the next checkpoint. Opening a workbook,
+signing and printer drivers can take time to return. A printer may finish
+pages already sent. Use the Windows print queue to stop those pages.
+
+
+7   Professional print production   |   Press   |   Ctrl+Shift+P
+
+Try Projects > Open 4-up demo. Click Press. The demo has seven sample names,
+individual emblem images and QR codes on two 350 x 250 mm sheets. The second
+sheet is intentionally partial. Choose Save press PDF to try vector RGB
+without a printer profile. For CMYK, obtain the correct profile from your
+printer first. A reference proof is not a contract colour proof.
+
+Press uses checked recipients in original order unless a subset is specified.
+Press uses the certificate dimensions as the finished trim size. Select
+single-certificate stock for one per page, a preset for imposition, or custom
+stock up to 1500 mm per side. Rotate for best yield compares upright and
+quarter-turn grids at actual size. Find lowest-waste preset compares total
+paper area for this run across the six preset sizes, including the last
+partial sheet. It does not compare custom dimensions, stock prices or mixed
+orientations. Check paper availability and printer margins.
+
+Set bleed, extra gutter and outer margin in millimetres. Crop marks reserve
+5 mm beyond each bleed edge. Registration targets reserve a further 7 mm at
+the perimeter. Edge-touching rectangular fills extend into bleed. Full-page
+backdrops fill the expanded area with proportional centre cropping. Check
+other edge artwork manually. The PDF TrimBox covers the whole imposed grid.
+Individual cuts follow the per-certificate marks. Choose one-up for a RIP
+that expects one trim box per item.
+
+The default sequence fills across the sheet and then down. Cut and stack
+places sequential recipients through the stack, so the first cut pile is
+followed by the second and so on. Maintain sheet order, skip unused final
+slots and confirm the actual sequence in the preview. Check both ends of
+the run and any partial sheets. Proof one physical sheet before production.
+
+Press output choices
+* Vector PDF keeps text selectable, shapes and QR codes as vectors, and images
+  as raster objects. Use embeddable standalone TrueType fonts. Replace
+  unsupported or restricted fonts. The drawing colour must be opaque.
+* CMYK PDF and the two PDF/X presets use a local CMYK printer ICC/ICM file.
+  Source colours are treated as sRGB, with relative colorimetric conversion
+  and black point compensation. Pure black vector elements stay K-only.
+  The profile is embedded as the output intent. Use the printer's profile
+  for the exact stock, ink and press. No universal output profile is assumed.
+* PDF/X-1a:2001 targets PDF 1.3 and requires a v2 printer profile. Use opaque
+  images. Flatten alpha against the intended background before importing.
+* PDF/X-4 targets PDF 1.6 and accepts image transparency. Check the finished
+  PDF using an independent ISO PDF/X preflight tool and the printer's RIP.
+  The app does not provide a conformance certificate.
+* The 300/600 dpi picture setting limits image resolution in Press PDFs.
+  Low-resolution photos retain their native detail. Vectors have no fixed dpi.
+* Print sheets sends the imposed artwork to the Windows driver. Choose the
+  same physical stock, orientation and actual size. Printer colour management
+  applies. Send the saved CMYK PDF to the RIP for managed process output.
+  Single-certificate Print retains its calibration controls. Use Export for
+  digitally signed individual or combined raster PDFs.
+
+8   Variable pictures from Excel or CSV
+Add a header such as Portrait and values like 1.jpg and 2.jpg. Filenames must
+be local names only, with extensions. No paths or URLs. Import the workbook,
+select Portrait in the merge field dropdown, click Link recipient photos and
+select the folder of images. Position the photo layer and step through the
+recipients. Link again to refresh changed files. The same field reuses the
+layer. Missing pictures for selected rows block output. After a new import
+relink the folder. The demo folder under Examples/Press includes a workbook
+and numbered images for practice.
+
+Photos for all linked rows, even unchecked ones, are embedded on save.
+Treat saved projects and backups as private. Save template copy removes
+variable photos and recipient data. Static images have a separate prompt.
